@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog" android:orientation="vertical"
+    android:padding="14dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:tag="sansm" android:text="Rename session"
+        android:textColor="@color/text_primary" android:textSize="16sp" />
+    <EditText android:id="@+id/renameInput" android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height" android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input" android:hint="Session name"
+        android:paddingLeft="10dp" android:paddingRight="10dp" android:singleLine="true"
+        android:tag="sans" android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_faint" android:textSize="14sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:orientation="horizontal">
+        <Button android:id="@+id/renameCancel" android:layout_width="0dp"
+            android:layout_height="@dimen/button_height" android:layout_marginRight="6dp"
+            android:layout_weight="1" android:background="@drawable/bg_button_secondary"
+            android:tag="sansm" android:text="Cancel" android:textAllCaps="false"
+            android:textColor="@color/text_muted" android:textSize="13sp" />
+        <Button android:id="@+id/renameSave" android:layout_width="0dp"
+            android:layout_height="@dimen/button_height" android:layout_marginLeft="6dp"
+            android:layout_weight="1" android:background="@drawable/bg_button_primary"
+            android:tag="sansm" android:text="Save" android:textAllCaps="false"
+            android:textColor="#FFFFFFFF" android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog" android:orientation="vertical"
+    android:padding="14dp">
+    <ImageView android:id="@+id/dialogIcon" android:layout_width="24dp"
+        android:layout_height="24dp" android:tint="@color/accent" />
+    <TextView android:id="@+id/dialogTitle" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:tag="sansm" android:textColor="@color/text_primary" android:textSize="16sp" />
+    <TextView android:id="@+id/dialogMessage" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:lineSpacingMultiplier="1.35" android:tag="sans"
+        android:textColor="@color/text_muted" android:textSize="12.5sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:orientation="horizontal">
+        <Button android:id="@+id/dialogCancel" android:layout_width="0dp"
+            android:layout_height="@dimen/button_height" android:layout_marginRight="6dp"
+            android:layout_weight="1" android:background="@drawable/bg_button_secondary"
+            android:tag="sansm" android:text="Cancel" android:textAllCaps="false"
+            android:textColor="@color/text_muted" android:textSize="13sp" />
+        <Button android:id="@+id/dialogPositive" android:layout_width="0dp"
+            android:layout_height="@dimen/button_height" android:layout_marginLeft="6dp"
+            android:layout_weight="1" android:background="@drawable/bg_button_primary"
+            android:tag="sansm" android:textAllCaps="false"
+            android:textColor="#FFFFFFFF" android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screenHome"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingLeft="@dimen/screen_padding"
+        android:paddingTop="@dimen/screen_padding_top" android:paddingRight="@dimen/screen_padding" android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp"
+                android:src="@drawable/ic_ubuntu" />
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sansm" android:text="ATerminal"
+                    android:textColor="@color/text_primary" android:textSize="15.5sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Linux on Android, via proot"
+                    android:textColor="@color/text_faint" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Hero -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap" android:background="@drawable/bg_hero"
+            android:orientation="vertical" android:padding="12dp">
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip" android:gravity="center_vertical"
+                android:orientation="horizontal" android:paddingLeft="7dp"
+                android:paddingTop="5dp" android:paddingRight="7dp" android:paddingBottom="5dp">
+                <View android:id="@+id/homeStatusDot" android:layout_width="8dp"
+                    android:layout_height="8dp" android:background="@drawable/dot_gray" />
+                <TextView android:id="@+id/homeStatusText" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginLeft="8dp"
+                    android:tag="sansm" android:text="Not installed"
+                    android:textColor="@color/text_primary" android:textSize="12.5sp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/homeUbuntuTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:tag="sansm" android:text="Ubuntu 24.04 LTS"
+                android:textColor="@color/text_primary" android:textSize="22sp" />
+            <TextView
+                android:id="@+id/homeSessionSub"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:tag="sans"
+                android:text="arm64 · ready on this device"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" />
+            <Button
+                android:id="@+id/homeOpenButton"
+                android:layout_width="match_parent" android:layout_height="@dimen/button_height"
+                android:layout_marginTop="10dp" android:background="@drawable/bg_button_primary"
+                android:tag="sansm" android:text="&gt;_  Open Terminal" android:textAllCaps="false"
+                android:textColor="#FFFFFFFF" android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Stats -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap" android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginRight="5dp" android:layout_weight="1"
+                android:background="@drawable/bg_card" android:orientation="vertical"
+                android:padding="9dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Rootfs"
+                    android:textColor="@color/text_faint" android:textSize="12.5sp" />
+                <TextView android:id="@+id/homeRootfsSize" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                    android:tag="sansm" android:text="—"
+                    android:textColor="@color/text_primary" android:textSize="17sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp" android:layout_weight="1"
+                android:background="@drawable/bg_card" android:orientation="vertical"
+                android:padding="9dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Free storage"
+                    android:textColor="@color/text_faint" android:textSize="12.5sp" />
+                <TextView android:id="@+id/homeStorageFree" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                    android:tag="sansm" android:text="—"
+                    android:textColor="@color/text_primary" android:textSize="17sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginRight="5dp" android:layout_weight="1"
+                android:background="@drawable/bg_card" android:orientation="vertical"
+                android:padding="9dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Active sessions"
+                    android:textColor="@color/text_faint" android:textSize="12.5sp" />
+                <TextView android:id="@+id/homeSessionStatus" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                    android:tag="sansm" android:text="0"
+                    android:textColor="@color/text_primary" android:textSize="17sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp" android:layout_weight="1"
+                android:background="@drawable/bg_card" android:orientation="vertical"
+                android:padding="9dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Device uptime"
+                    android:textColor="@color/text_faint" android:textSize="12.5sp" />
+                <TextView android:id="@+id/homeUptime" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                    android:tag="mono" android:text="00:00:00"
+                    android:textColor="@color/text_primary" android:textSize="16.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Device -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap" android:background="@drawable/bg_card"
+            android:orientation="vertical" android:padding="@dimen/card_padding">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:tag="sansm" android:text="Device"
+                android:textColor="@color/text_primary" android:textSize="14.5sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView android:layout_width="78dp" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Model"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+                <TextView android:id="@+id/homeDevice" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:tag="sans" android:text="—"
+                    android:textColor="@color/text_muted" android:textSize="13sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView android:layout_width="78dp" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="SoC"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+                <TextView android:id="@+id/homeSoc" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:tag="sans" android:text="—"
+                    android:textColor="@color/text_muted" android:textSize="13sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView android:layout_width="78dp" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="RAM"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+                <TextView android:id="@+id/homeRam" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:tag="sans" android:text="—"
+                    android:textColor="@color/text_muted" android:textSize="13sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView android:layout_width="78dp" android:layout_height="wrap_content"
+                    android:tag="sans" android:text="Android"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+                <TextView android:id="@+id/homeAndroid" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:tag="sans" android:text="—"
+                    android:textColor="@color/text_muted" android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screenTerminal"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingLeft="6dp"
+    android:paddingTop="6dp" android:paddingRight="6dp" android:paddingBottom="6dp"
+    android:visibility="gone">
+
+    <com.termux.view.TerminalView
+        android:id="@+id/terminalView"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/transparent"
+        android:focusable="true" android:focusableInTouchMode="true" />
+
+    <!-- Extra keys: 2 rows, always fit screen width, no scrolling -->
+    <LinearLayout
+        android:id="@+id/extraKeysBox"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:orientation="vertical">
+        <LinearLayout
+            android:id="@+id/extraKeysRow"
+            android:layout_width="match_parent" android:layout_height="@dimen/extra_key_height"
+            android:orientation="horizontal" />
+        <LinearLayout
+            android:id="@+id/extraKeysRow2"
+            android:layout_width="match_parent" android:layout_height="@dimen/extra_key_height"
+            android:layout_marginTop="3dp" android:orientation="horizontal" />
+    </LinearLayout>
+</LinearLayout>

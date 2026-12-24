@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <FrameLayout
+        android:id="@+id/contentFrame"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/content_bottom_margin">
+        <include layout="@layout/screen_home" />
+        <include layout="@layout/screen_terminal" />
+        <include layout="@layout/screen_agents" />
+        <include layout="@layout/screen_agent_chat" />
+        <include layout="@layout/screen_settings" />
+    </FrameLayout>
+
+    <!-- Bottom pill navigation: Welcome / Terminal / Agents / Settings -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="wrap_content" android:layout_height="@dimen/nav_height"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginLeft="10dp" android:layout_marginRight="10dp"
+        android:layout_marginBottom="@dimen/nav_margin_bottom"
+        android:animateLayoutChanges="true"
+        android:background="@drawable/bg_nav_pill" android:gravity="center"
+        android:orientation="horizontal" android:padding="5dp">
+
+        <LinearLayout android:id="@+id/navHome" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:minWidth="52dp"
+            android:gravity="center" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/navHomePill" android:layout_width="wrap_content"
+                android:layout_height="@dimen/touch_target"
+                android:background="@drawable/bg_nav_selected" android:gravity="center"
+                android:orientation="horizontal" android:paddingLeft="10dp" android:paddingRight="10dp">
+            <TextView android:id="@+id/navHomeIcon" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:tag="sansm" android:text="⌂"
+                android:textColor="#FFFFFFFF" android:textSize="15sp" />
+            <TextView android:id="@+id/navHomeLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:tag="sansm" android:text="Welcome"
+                android:textColor="#FFFFFFFF" android:textSize="12.5sp" />
+        </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navTerminal" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:minWidth="52dp"
+            android:gravity="center" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/navTerminalPill" android:layout_width="wrap_content"
+                android:layout_height="@dimen/touch_target"
+                android:gravity="center" android:orientation="horizontal"
+                android:paddingLeft="10dp" android:paddingRight="10dp">
+            <TextView android:id="@+id/navTerminalIcon" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:tag="mono" android:text="&gt;_"
+                android:textColor="@color/text_muted" android:textSize="14sp" />
+            <TextView android:id="@+id/navTerminalLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:tag="sansm" android:text="Terminal"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" />
+        </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navAgents" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:minWidth="52dp"
+            android:gravity="center" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/navAgentsPill" android:layout_width="wrap_content"
+                android:layout_height="@dimen/touch_target"
+                android:gravity="center" android:orientation="horizontal"
+                android:paddingLeft="10dp" android:paddingRight="10dp">
+            <ImageView android:id="@+id/navAgentsIcon" android:layout_width="20dp"
+                android:layout_height="20dp" android:contentDescription="Agents"
+                android:src="@drawable/ic_nav_agents" />
+            <TextView android:id="@+id/navAgentsLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:tag="sansm" android:text="Agents"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" />
+        </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navSettings" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:minWidth="52dp"
+            android:gravity="center" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/navSettingsPill" android:layout_width="wrap_content"
+                android:layout_height="@dimen/touch_target"
+                android:gravity="center" android:orientation="horizontal"
+                android:paddingLeft="10dp" android:paddingRight="10dp">
+            <ImageView android:id="@+id/navSettingsIcon" android:layout_width="20dp"
+                android:layout_height="20dp" android:contentDescription="Settings"
+                android:src="@drawable/ic_settings" />
+            <TextView android:id="@+id/navSettingsLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:tag="sansm" android:text="Settings"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" />
+        </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Snackbar -->
+    <TextView
+        android:id="@+id/snackbarText"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp" android:layout_marginBottom="64dp"
+        android:background="@drawable/bg_snackbar" android:ellipsize="end"
+        android:gravity="center" android:maxLines="2" android:paddingLeft="12dp"
+        android:paddingTop="8dp" android:paddingRight="12dp" android:paddingBottom="8dp"
+        android:tag="sans" android:textColor="@color/text_primary" android:textSize="12.5sp"
+        android:visibility="gone" />
+
+    <!-- Drawer session manager -->
+    <FrameLayout
+        android:id="@+id/drawerScrim"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#B3000000" android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/drawer"
+        android:layout_width="240dp" android:layout_height="match_parent"
+        android:background="@drawable/bg_drawer" android:orientation="vertical"
+        android:paddingLeft="10dp" android:paddingTop="14dp"
+        android:paddingRight="10dp" android:paddingBottom="10dp"
+        android:visibility="gone">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="sansm" android:text="Sessions"
+                    android:textColor="@color/text_primary" android:textSize="18sp" />
+                <TextView android:id="@+id/drawerCount" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                    android:tag="sans" android:text="0 active sessions"
+                    android:textColor="@color/text_faint" android:textSize="12.5sp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/drawerClose"
+                android:layout_width="@dimen/touch_target" android:layout_height="@dimen/touch_target"
+                android:background="@drawable/bg_button_secondary" android:gravity="center"
+                android:tag="sans" android:text="✕"
+                android:textColor="@color/text_muted" android:textSize="14sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_marginTop="10dp" android:layout_weight="1"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/sessionList"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+
+        <Button
+            android:id="@+id/drawerAdd"
+            android:layout_width="match_parent" android:layout_height="@dimen/button_height"
+            android:background="@drawable/bg_button_primary" android:tag="sansm"
+            android:text="+  New session" android:textAllCaps="false"
+            android:textColor="#FFFFFFFF" android:textSize="14sp" />
+        <Button
+            android:id="@+id/drawerKillAll"
+            android:layout_width="match_parent" android:layout_height="42dp"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_row_ripple"
+            android:tag="sans" android:text="Close all sessions" android:textAllCaps="false"
+            android:textColor="@color/status_red" android:textSize="13sp" />
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center" android:tag="sans"
+            android:text="Long-press a session to rename it"
+            android:textColor="@color/text_faint" android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <!-- Overlay install / error -->
+    <FrameLayout
+        android:id="@+id/overlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#F2000000" android:visibility="gone">
+        <ScrollView android:layout_width="match_parent"
+            android:layout_height="match_parent" android:fillViewport="true"
+            android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center_horizontal"
+            android:orientation="vertical" android:paddingLeft="@dimen/screen_padding"
+            android:paddingTop="18dp" android:paddingRight="@dimen/screen_padding"
+            android:paddingBottom="18dp">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp"
+                android:src="@drawable/ic_ubuntu" />
+            <TextView android:id="@+id/overlayTitle" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:gravity="center" android:tag="sansm"
+                android:textColor="@color/text_primary" android:textSize="19sp" />
+            <TextView android:id="@+id/overlayText" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:gravity="center" android:lineSpacingMultiplier="1.35" android:tag="sans"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" />
+            <TextView android:id="@+id/overlayPercent" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                android:tag="sansm" android:textColor="@color/text_primary"
+                android:textSize="24sp" android:visibility="gone" />
+            <ProgressBar android:id="@+id/overlayProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="6dp"
+                android:layout_marginTop="8dp" android:max="1000"
+                android:progressDrawable="@drawable/progress_horizontal" />
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/overlaySize" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:tag="sans" android:textColor="@color/text_muted"
+                    android:textSize="12.5sp" />
+                <TextView android:id="@+id/overlaySpeed" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:tag="sansm"
+                    android:textColor="@color/text_primary" android:textSize="12.5sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/overlayCurrent" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:ellipsize="middle" android:maxLines="1" android:tag="mono"
+                android:textColor="@color/text_faint" android:textSize="11.5sp"
+                android:visibility="gone" />
+            <LinearLayout android:id="@+id/overlaySteps" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card" android:orientation="vertical"
+                android:padding="9dp" android:visibility="gone">
+                <TextView android:id="@+id/overlayStepDownload" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:tag="sans"
+                    android:text="○  Download" android:textColor="@color/text_faint"
+                    android:textSize="13sp" />
+                <TextView android:id="@+id/overlayStepVerify" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:tag="sans" android:text="○  Verify SHA256"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+                <TextView android:id="@+id/overlayStepExtract" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:tag="sans" android:text="○  Extract rootfs"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+                <TextView android:id="@+id/overlayStepFinish" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:tag="sans" android:text="○  Done"
+                    android:textColor="@color/text_faint" android:textSize="13sp" />
+            </LinearLayout>
+            <Button android:id="@+id/overlayButton" android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height" android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_primary" android:tag="sansm"
+                android:textAllCaps="false" android:textColor="#FFFFFFFF"
+                android:textSize="14sp" android:visibility="gone" />
+            <Button android:id="@+id/overlayButton2" android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height" android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_secondary" android:tag="sansm"
+                android:textAllCaps="false" android:textColor="@color/text_primary"
+                android:textSize="13.5sp" android:visibility="gone" />
+        </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+</FrameLayout>

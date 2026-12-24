@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">12dp</dimen>
+    <dimen name="screen_padding_top">12dp</dimen>
+    <dimen name="card_padding">10dp</dimen>
+    <dimen name="card_gap">10dp</dimen>
+    <dimen name="row_gap">10dp</dimen>
+    <dimen name="button_height">44dp</dimen>
+    <dimen name="touch_target">40dp</dimen>
+    <dimen name="extra_key_height">37dp</dimen>
+    <dimen name="nav_height">50dp</dimen>
+    <dimen name="nav_margin_bottom">6dp</dimen>
+    <dimen name="nav_max_width">420dp</dimen>
+    <dimen name="content_bottom_margin">58dp</dimen>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FF000000</color>
+    <color name="bg">#FF000000</color>
+    <color name="surface">#FF0B0B10</color>
+    <color name="surface_2">#FF121218</color>
+    <color name="border">#2EFFFFFF</color>
+    <color name="text_primary">#FFF5F5F7</color>
+    <color name="text_muted">#FFB8B8C4</color>
+    <color name="text_faint">#FF8A8A99</color>
+    <color name="accent">#FF7C6CFF</color>
+    <color name="accent_2">#FF38E1C6</color>
+    <color name="bone">#FFF5F5F7</color>
+    <color name="ink">#FF000000</color>
+    <color name="status_green">#FF4ADE80</color>
+    <color name="status_amber">#FFFBBF24</color>
+    <color name="status_red">#FFF87171</color>
+    <color name="terminal_bg">#FF000000</color>
+</resources>

@@ -1,0 +1,16 @@
+.gradle/
+build/
+app/build/
+terminal-view/build/
+terminal-emulator/build/
+local.properties
+release.keystore
+keystore.properties
+*.iml
+.idea/
+captures/
+.cxx/
+app/.cxx/
+terminal-view/.cxx/
+terminal-emulator/.cxx/
+*.keystore
