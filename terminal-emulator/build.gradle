@@ -1,6 +1,9 @@
 apply plugin: 'com.android.library'
 apply plugin: 'maven-publish'
 
+def nativeAbis = (project.findProperty("aterminalAbis") ?: "x86,x86_64,armeabi-v7a,arm64-v8a")
+        .toString().split(",").collect { it.trim() }.findAll { it }
+
 android {
     buildToolsVersion "36.0.0"
     namespace "com.termux.emulator"
@@ -19,7 +22,7 @@ android {
         }
 
         ndk {
-            abiFilters 'x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a'
+            nativeAbis.each { abi -> abiFilters abi }
         }
     }
 

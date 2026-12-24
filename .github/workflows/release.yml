@@ -92,12 +92,13 @@ jobs:
             --build-cache \
             --parallel \
             --max-workers=4 \
-            -Pandroid.injected.build.abi=arm64-v8a
+            -PaterminalAbis=arm64-v8a
 
       - name: Verify APK signature and alignment
         run: |
           APK=app/build/outputs/apk/release/app-release.apk
           BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          ls -lh "$APK"
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
           "$BUILD_TOOLS/zipalign" -c -p 4 "$APK"
 
