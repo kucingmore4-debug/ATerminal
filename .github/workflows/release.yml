@@ -15,6 +15,7 @@ concurrency:
 jobs:
   build-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -25,17 +26,39 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android SDK packages
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Configure Gradle for CI
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.gradle"
+          cat > "$HOME/.gradle/gradle.properties" <<'EOF'
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8
+          org.gradle.parallel=true
+          org.gradle.caching=true
+          org.gradle.workers.max=4
+          EOF
+
+      - name: Ensure Android SDK packages
         run: |
           set -euo pipefail
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "sdk.dir=$SDK" > local.properties
-          SDKMANAGER="$(command -v sdkmanager || true)"
-          if [ -z "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$SDK/cmdline-tools" -path '*/bin/sdkmanager' | head -n 1)"
+          missing=()
+          [ -d "$SDK/platforms/android-36" ] || missing+=("platforms;android-36")
+          [ -d "$SDK/build-tools/36.0.0" ] || missing+=("build-tools;36.0.0")
+          [ -d "$SDK/ndk/29.0.14206865" ] || missing+=("ndk;29.0.14206865")
+          if [ ${#missing[@]} -gt 0 ]; then
+            SDKMANAGER="$(command -v sdkmanager || true)"
+            if [ -z "$SDKMANAGER" ]; then
+              SDKMANAGER="$(find "$SDK/cmdline-tools" -path '*/bin/sdkmanager' | head -n 1)"
+            fi
+            yes | "$SDKMANAGER" --licenses >/dev/null || true
+            "$SDKMANAGER" --install "${missing[@]}"
+          else
+            echo "All required Android SDK packages are preinstalled."
           fi
-          yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
 
       - name: Write signing config
         env:
@@ -58,7 +81,16 @@ jobs:
           } > keystore.properties
 
       - name: Build release APK
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
+        run: |
+          set -euo pipefail
+          ./gradlew assembleRelease \
+            --no-daemon \
+            --stacktrace \
+            --console=plain \
+            --build-cache \
+            --parallel \
+            --max-workers=4 \
+            -Pandroid.injected.build.abi=arm64-v8a
 
       - name: Verify APK signature and alignment
         run: |

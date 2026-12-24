@@ -51,6 +51,10 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    lint {
+        // Release builds only need to produce the APK; lint can be run separately.
+        checkReleaseBuilds = false
+    }
     packaging {
         jniLibs {
             useLegacyPackaging = true

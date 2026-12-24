@@ -126,6 +126,12 @@ install (and uninstalling deletes the rootfs).
 `workflow_dispatch`. It verifies the APK signature/alignment and uploads
 the APK as the `ATerminal-release-apk` artifact.
 
+For speed, the workflow caches the Gradle wrapper/dependencies/build
+cache via `gradle/actions/setup-gradle`, uses a 4 GB Gradle heap with 4
+workers, and builds only the `arm64-v8a` native ABI. Release lint-vital
+is disabled (`checkReleaseBuilds = false`) so it does not run on every
+APK build; run `./gradlew lint` separately when needed.
+
 Add these repository secrets (Settings → Secrets and variables →
 Actions) so the workflow can sign the APK:
 

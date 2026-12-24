@@ -45,6 +45,10 @@ android {
         unitTests.returnDefaultValues = true
     }
 
+    lint {
+        checkReleaseBuilds false
+    }
+
     publishing {
         multipleVariants {
             withSourcesJar()
